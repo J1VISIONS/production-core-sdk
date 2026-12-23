@@ -6,7 +6,42 @@ Production Core is currently under active development. Until a formal public ver
 
 ## [Unreleased]
 
-### Added
+### A0.23B — System Map Architectural Stabilization (2026-12-23)
+
+**Internal technical verification complete.**
+
+#### Changed
+
+- Strengthened separation between logical widget coordinates and visual rendering.
+- Clarified renderer and factory responsibilities for canonical widget activation and visibility.
+- Reinforced canonical widget ownership, reuse, and recovery.
+- Preserved legacy operator infrastructure without destructive cleanup.
+
+#### Fixed
+
+- Unintended widget repositioning during ordinary rendering.
+- Incorrect activation of inactive nodes.
+- Incorrect selection of legacy widgets as canonical instances.
+
+#### Verified
+
+- Ordinary pointer movement does not trigger registry recovery.
+- CORE diagnostics: 155/155.
+- System Map regression: 940/940, improved from 918/940.
+- Acceptance verification: 26/26.
+- Structural runtime integrity: 9/9.
+- Combined internal verification: 1,130/1,130 (100%), zero failed assertions and 19/19 CORE diagnostic and System Map regression suites passed.
+- Canonical widgets preserved: 11/11; legacy operators preserved: 56/56; canonical identity collisions: 0.
+
+The nine structural comparisons did not independently verify all application-readiness properties or extension object identity. These internal results do not establish production readiness or real-world certification.
+
+See the [A0.23B milestone notes](docs/milestones/a0.23b.md) for the complete verification summary and limitations.
+
+---
+
+### Earlier Unreleased Milestone — Autonomous Application Runtime / Sprint 16.3A
+
+#### Added
 
 - Autonomous Production Core application cold start.
 - Application runtime boot state through `AppExtension`, verified as Ready with `booted=True` and `mode=dev`.
@@ -32,15 +67,15 @@ Production Core is currently under active development. Until a formal public ver
 - Navigation support between System Map and other workspace pages.
 - Defensive handling for invalid sidebar rows.
 
-### Changed
+#### Changed
 
 - Production Core now transitions from project open into an operational application runtime without requiring manual MAIN_UI population.
 - Sidebar navigation now uses a direct mapping between rendered List rows and canonical page IDs.
 - Public project documentation now distinguishes operational capabilities from active and upcoming development work.
 
-### Fixed
+#### Fixed
 
-#### Sidebar row-coordinate mismatch — Sprint 16.3A
+##### Sidebar row-coordinate mismatch — Sprint 16.3A
 
 Corrected an off-by-one navigation defect caused by a coordinate-space mismatch between canonical navigation source data and rendered List data.
 
@@ -50,7 +85,7 @@ The previous sidebar callback subtracted the original source-table header offset
 
 The mapping contract was corrected so visible List rows now map 1:1 to page IDs.
 
-### Verified
+#### Verified
 
 The corrected navigation contract was verified with the following checks:
 
@@ -70,7 +105,7 @@ Operator testing was then completed across all ten sidebar pages, confirming:
 - Stable canonical navigation/state synchronization.
 - Defensive invalid-row behavior.
 
-### Engineering Notes
+#### Engineering Notes
 
 Sprint 16.3A reinforced a core UI architecture principle for Production Core:
 
