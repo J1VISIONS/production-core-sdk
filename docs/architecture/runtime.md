@@ -276,7 +276,20 @@ Current verified behavior includes:
 - The operator can navigate away from and back to System Map through the sidebar.
 - System Map navigation participates in the same canonical page/state synchronization as the other workspace pages.
 
-This milestone moves the System Map from isolated development infrastructure into visible application behavior while keeping device-specific metadata and labeling as future integration work.
+This earlier milestone moved the System Map from isolated development infrastructure into visible application behavior while keeping device-specific metadata and labeling as future integration work.
+
+### A0.23B — System Map Architectural Stabilization
+
+The December 23, 2026 milestone strengthens the contracts between the System Map page, renderer, node factory, node widget, interaction controller, workspace population, First Light initialization, and CORE management infrastructure.
+
+- Logical widget position is separate from visual rendering; ordinary rendering does not reposition widgets.
+- Activation and visibility responsibilities are clarified between renderer and factory; inactive nodes are not incorrectly reactivated.
+- Canonical widget ownership, reuse, and recovery are stabilized without removing legacy operators.
+- Ordinary pointer movement does not trigger registry recovery.
+
+The milestone passed 940/940 System Map regression assertions and 1,130/1,130 combined internal checks. Structural runtime integrity was limited to nine comparisons against a stored baseline; these are not exhaustive application-readiness or object-identity checks.
+
+See the [A0.23B milestone notes](../milestones/a0.23b.md) for phase-level accomplishments, consolidated verification totals, and scope limitations.
 
 ---
 

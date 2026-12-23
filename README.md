@@ -11,7 +11,7 @@ Production Core is a modular, TouchDesigner-based production systems SDK develop
 </p>
 
 <p align="center">
-  <em>Current Production Core MAIN_UI runtime with the System Map workspace active. Node widgets are runtime-rendered; device-specific labels and metadata remain a future integration milestone.</em>
+  <em>Historical autonomous-runtime milestone screenshot with the System Map workspace active. The displayed runtime version is not a public release designation. Node widgets use placeholder labels; device-specific metadata and labeling remain future integration work.</em>
 </p>
 
 Live productions increasingly depend on interconnected ecosystems of media servers, video switchers, PTZ cameras, LED processors, networked devices, OSC/MIDI systems, show control, and custom software.
@@ -26,9 +26,19 @@ The project is being developed from the perspective of real-world touring, live 
 
 ## Current Development State
 
-Production Core has reached an **autonomous application runtime milestone**.
+Production Core has reached **A0.23B — System Map Architectural Stabilization** (December 23, 2026), following the earlier autonomous application runtime milestone.
 
 The application can cold-start into its operational runtime, bootstrap the MAIN_UI, populate the workspace, and maintain synchronized navigation state across the application's production pages.
+
+### Latest verified milestone — A0.23B
+
+Internal technical verification is complete: **1,130/1,130 checks passed (100%)**, with 19/19 CORE diagnostic and System Map regression suites passed and zero failed assertions. System Map regression improved from 918/940 to 940/940.
+
+The milestone strengthens logical widget position integrity, visibility management, canonical widget ownership and recovery, and structural runtime integrity. Legacy operators remain intentionally preserved.
+
+These results describe internal testing, not real-world production certification. The final structural audit comprised nine comparisons and did not independently verify every application-readiness property or extension object identity against the original runtime.
+
+See the [A0.23B milestone notes and verification summary](docs/milestones/a0.23b.md).
 
 ### Verified Runtime Milestones
 
@@ -72,7 +82,7 @@ Production Core currently exposes ten primary workspace pages:
 </p>
 
 <p align="center">
-  <em>The MAIN_UI is composed from independently managed header, sidebar, workspace, and footer runtime components.</em>
+  <em>Historical layout composition showing the independently managed header, sidebar, workspace, and footer runtime components.</em>
 </p>
 
 ---
@@ -162,7 +172,7 @@ MAIN_UI
 
 ## Navigation Reliability
 
-Recent development work corrected a UI coordinate-space mismatch between canonical navigation data and the rendered sidebar list.
+Earlier development work (Sprint 16.3A) corrected a UI coordinate-space mismatch between canonical navigation data and the rendered sidebar list.
 
 The canonical `navigation_items` table contains a header row. That header is removed before the data reaches the visible List COMP, making rendered rows already zero-based. The previous callback applied the source-table header offset again, producing an off-by-one page mapping.
 
@@ -184,7 +194,7 @@ This debugging milestone reinforced an important architectural rule: **canonical
 
 🚧 **Production Core is under active development.**
 
-The runtime foundation, application boot process, MAIN_UI integration, workspace navigation, and System Map node rendering are operational. Device-specific System Map metadata and labeling are not yet implemented.
+The runtime foundation, application boot process, MAIN_UI integration, workspace navigation, and System Map node rendering are operational in internal development. A0.23B strengthens System Map architectural stability; device-specific metadata and labeling are not yet implemented. It does not establish production readiness or a commercial release.
 
 The public repository currently focuses on project documentation and architecture while Production Core is prepared for a future developer release. Source availability, packaging, installation requirements, and licensing are still being evaluated.
 
@@ -224,6 +234,7 @@ Production Core is an exploration of what happens when software engineering, pro
 - State-synchronized sidebar navigation
 - Live System Map runtime integration
 - Runtime System Map node rendering
+- System Map architectural stabilization (A0.23B; internally verified)
 - PTZ architecture and development foundation
 
 ### Active / Upcoming
@@ -233,7 +244,8 @@ Production Core is an exploration of what happens when software engineering, pro
 - Expanded device discovery
 - Video switcher integration
 - Production network monitoring
-- System Map interaction and visualization improvements
+- System Map device-specific metadata and labeling
+- Further System Map interaction and visualization improvements
 - Extensible third-party modules
 - Public developer documentation and packaging
 
@@ -245,7 +257,7 @@ The roadmap will continue to evolve as Production Core moves from internal devel
 
 This repository currently documents Production Core's architecture, development progress, selected interfaces, and public engineering milestones.
 
-The complete internal TouchDesigner project, implementation source, deployment configuration, and unreleased integrations are not currently distributed through this repository.
+The complete internal TouchDesigner project, implementation source, deployment configuration, and unreleased integrations are not currently distributed through this repository. A0.23B is recorded as an unreleased engineering milestone, not a new SDK version or downloadable software release.
 
 ---
 
